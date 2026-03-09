@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistics Deadlines 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500;600&family=Instrument+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0b0d12;--surface:#13151d;--surface2:#1a1d28;--border:#242838;--border2:#2e3347;
+  --text:#e4e6f0;--text2:#9ba3c4;--muted:#5c6380;--dim:#363d58;
+  --prime:#f5a623;--prime-bg:rgba(245,166,35,0.08);--prime-border:rgba(245,166,35,0.25);
+  --bfcm:#e05252;--bfcm-bg:rgba(224,82,82,0.08);--bfcm-border:rgba(224,82,82,0.25);
+  --xmas:#3ecf8e;--xmas-bg:rgba(62,207,142,0.08);--xmas-border:rgba(62,207,142,0.25);
+  --fba:#ff8c42;--dtc:#4a9eff;--b2b:#a78bfa;--courier:#6b7294;
+  --us:#4a9eff;--ca:#ff6b6b;--uk:#c084fc;--row:#fb923c;--eu:#34d399;--au:#f472b6;--nz:#60a5fa;--apac:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Instrument Sans',sans-serif;min-height:100vh;font-size:14px;}
+.page-header{padding:2rem 2.5rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;}
+.page-header h1{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.025em;line-height:1;}
+.page-header h1 span{color:var(--prime);}
+.header-sub{font-family:'Instrument Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:0.4rem;}
+.region-bar{padding:0.75rem 2.5rem;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:0.35rem;flex-wrap:wrap;align-items:center;}
+.rf-label{font-family:'Instrument Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-right:0.25rem;}
+.rf-pill{font-family:'Instrument Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.22rem 0.6rem;border-radius:100px;border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;transition:all 0.15s;user-select:none;display:flex;align-items:center;gap:0.3rem;}
+.rf-pill:hover{color:var(--text);border-color:var(--dim);}
+.rf-pill.active{color:#0b0d12;border-color:transparent;}
+.rp-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+[data-r="all"].active{background:var(--text);}[data-r="US"].active{background:var(--us);}[data-r="CA"].active{background:var(--ca);}[data-r="UK"].active{background:var(--uk);}[data-r="RoW"].active{background:var(--row);}[data-r="EU"].active{background:var(--eu);}[data-r="AU"].active{background:var(--au);}[data-r="NZ"].active{background:var(--nz);}[data-r="APAC"].active{background:var(--apac);}
+/* ── FORECAST BANNER ── */
+.forecast-banner{padding:1rem 2.5rem;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.fb-label{font-family:'Instrument Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-right:0.5rem;flex-shrink:0;}
+.fb-item{display:flex;align-items:center;gap:0.6rem;padding:0.5rem 1rem;border-radius:6px;border:1px solid var(--border2);background:var(--surface2);}
+.fb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.fb-name{font-family:'Instrument Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+.fb-date{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;line-height:1;margin-left:0.25rem;}
+.fb-divider{width:1px;height:1rem;background:var(--border2);flex-shrink:0;}
+.main{padding:2rem 2.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem;}
+.event-block{border-radius:10px;border:1px solid var(--border);overflow:hidden;}
+.event-header{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;cursor:pointer;user-select:none;transition:background 0.15s;position:relative;}
+.event-header:hover{background:rgba(255,255,255,0.02);}
+.event-color-bar{position:absolute;left:0;top:0;bottom:0;width:3px;}
+.event-icon{font-size:1.3rem;width:2.2rem;height:2.2rem;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0;}
+.event-title-group{flex:1;}
+.event-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:-0.01em;}
+.event-subtitle{font-size:0.72rem;color:var(--muted);margin-top:0.1rem;}
+.event-forecast{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;}
+.forecast-label{font-family:'Instrument Mono',monospace;font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.1rem;}
+.forecast-date{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;}
+.event-chevron{color:var(--dim);font-size:0.75rem;transition:transform 0.25s;flex-shrink:0;margin-left:0.5rem;}
+.event-block.open .event-chevron{transform:rotate(180deg);}
+.event-body{display:none;border-top:1px solid var(--border);}
+.event-block.open .event-body{display:block;}
+.proc-band{padding:0.75rem 1.5rem;background:rgba(62,207,142,0.05);border-top:1px solid var(--xmas-border);border-bottom:1px solid var(--xmas-border);display:flex;flex-direction:column;gap:0.5rem;}
+.proc-band-header{display:flex;align-items:center;gap:0.5rem;}
+.proc-band-label{font-family:'Instrument Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--xmas);}
+.proc-band-line{flex:1;height:1px;background:var(--xmas-border);}
+.proc-chips{display:flex;gap:0.35rem;flex-wrap:wrap;}
+.proc-chip{background:var(--surface);border:1px solid var(--border2);border-radius:5px;padding:0.35rem 0.6rem;min-width:80px;flex:1;max-width:110px;}
+.proc-chip .pc-svc{font-family:'Instrument Mono',monospace;font-size:0.52rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.12rem;}
+.proc-chip .pc-val{display:flex;align-items:baseline;gap:0.2rem;}
+.proc-chip .pc-num{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:var(--xmas);line-height:1;}
+.proc-chip .pc-unit{font-family:'Instrument Mono',monospace;font-size:0.52rem;color:var(--muted);}
+.cat-block{border-bottom:1px solid var(--border);}
+.cat-block:last-child{border-bottom:none;}
+.cat-header{display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.5rem 0.7rem 1.75rem;cursor:pointer;user-select:none;background:var(--surface);transition:background 0.15s;}
+.cat-header:hover{background:rgba(255,255,255,0.025);}
+.cat-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.cat-name{font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:700;color:var(--text2);flex:1;}
+.cat-count{font-family:'Instrument Mono',monospace;font-size:0.57rem;letter-spacing:0.1em;color:var(--muted);}
+.cat-chevron{color:var(--dim);font-size:0.65rem;transition:transform 0.2s;}
+.cat-block.open .cat-chevron{transform:rotate(180deg);}
+.cat-body{display:none;}
+.cat-block.open .cat-body{display:block;}
+.action-row{padding:0.85rem 1.5rem 0.85rem 2.25rem;background:var(--surface2);border-top:1px solid var(--border);cursor:pointer;transition:background 0.15s;}
+.action-row:hover{background:rgba(255,255,255,0.02);}
+.action-row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.action-label{font-size:0.8rem;font-weight:500;color:var(--text);flex:1;line-height:1.4;}
+.action-right{display:flex;align-items:center;gap:0.5rem;flex-shrink:0;}
+.action-anchor{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--text);white-space:nowrap;}
+.action-expand{color:var(--dim);font-size:0.6rem;transition:transform 0.2s;}
+.action-row.open .action-expand{transform:rotate(180deg);}
+.action-detail{display:none;margin-top:0.85rem;padding-top:0.85rem;border-top:1px dashed var(--border2);}
+.action-row.open .action-detail{display:block;}
+.region-section{margin-bottom:0.7rem;}
+.region-section:last-child{margin-bottom:0;}
+.region-section-header{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;}
+.rs-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.rs-name{font-family:'Instrument Mono',monospace;font-size:0.56rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);}
+.rs-line{flex:1;height:1px;background:var(--border);}
+.svc-chips{display:flex;gap:0.35rem;flex-wrap:wrap;}
+.svc-chip{background:var(--surface);border:1px solid var(--border2);border-radius:5px;padding:0.35rem 0.6rem;min-width:90px;flex:1;max-width:150px;}
+.svc-chip .ch-svc{font-family:'Instrument Mono',monospace;font-size:0.52rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;}
+.svc-chip .ch-date{font-size:0.78rem;font-weight:600;color:var(--text);line-height:1.2;}
+.svc-chip .ch-date.na{color:var(--dim);font-weight:400;font-style:italic;font-size:0.7rem;}
+.svc-chip .ch-time{font-family:'Instrument Mono',monospace;font-size:0.52rem;color:var(--muted);margin-top:0.15rem;line-height:1.4;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+@media(max-width:640px){.page-header,.region-bar,.main{padding-left:1rem;padding-right:1rem;}.action-row-top{flex-direction:column;}}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div>
+    <h1>Logistics <span>Deadlines</span> 2026</h1>
+    <div class="header-sub">All Channels · All Regions · FBA · DTC · B2B · Christmas</div>
+  </div>
+</div>
+<div class="region-bar">
+  <span class="rf-label">Region:</span>
+  <button class="rf-pill active" data-r="all" onclick="setRegion('all',this)">All</button>
+  <button class="rf-pill" data-r="US" onclick="setRegion('US',this)"><span class="rp-dot" style="background:var(--us)"></span>US</button>
+  <button class="rf-pill" data-r="CA" onclick="setRegion('CA',this)"><span class="rp-dot" style="background:var(--ca)"></span>CA</button>
+  <button class="rf-pill" data-r="UK" onclick="setRegion('UK',this)"><span class="rp-dot" style="background:var(--uk)"></span>UK</button>
+  <button class="rf-pill" data-r="RoW" onclick="setRegion('RoW',this)"><span class="rp-dot" style="background:var(--row)"></span>RoW</button>
+  <button class="rf-pill" data-r="EU" onclick="setRegion('EU',this)"><span class="rp-dot" style="background:var(--eu)"></span>EU</button>
+  <button class="rf-pill" data-r="AU" onclick="setRegion('AU',this)"><span class="rp-dot" style="background:var(--au)"></span>AU</button>
+  <button class="rf-pill" data-r="NZ" onclick="setRegion('NZ',this)"><span class="rp-dot" style="background:var(--nz)"></span>NZ</button>
+  <button class="rf-pill" data-r="APAC" onclick="setRegion('APAC',this)"><span class="rp-dot" style="background:var(--apac)"></span>APAC</button>
+</div>
+<div class="forecast-banner">
+  <span class="fb-label">Forecast Deadlines:</span>
+  <div class="fb-item">
+    <span class="fb-dot" style="background:var(--prime)"></span>
+    <span class="fb-name">Prime Day</span>
+    <span class="fb-date" style="color:var(--prime)">8 Aug</span>
+  </div>
+  <div class="fb-divider"></div>
+  <div class="fb-item">
+    <span class="fb-dot" style="background:var(--bfcm)"></span>
+    <span class="fb-name">BFCM</span>
+    <span class="fb-date" style="color:var(--bfcm)">30 Sep</span>
+  </div>
+  <div class="fb-divider"></div>
+  <div class="fb-item">
+    <span class="fb-dot" style="background:var(--xmas)"></span>
+    <span class="fb-name">Christmas</span>
+    <span class="fb-date" style="color:var(--xmas)">30 Sep</span>
+  </div>
+</div>
+<div class="main" id="main"></div>
+<script>
+const regionMap={US:['US Expedited','US Ground','US Mail'],CA:['CA tracked','CA mail'],UK:['UK Express','UK Courier','UK Mail'],RoW:['RoW'],EU:['EU'],AU:['AU Express','AU Standard'],NZ:['NZ'],APAC:['APAC']};
+const regionColor={US:'var(--us)',CA:'var(--ca)',UK:'var(--uk)',RoW:'var(--row)',EU:'var(--eu)',AU:'var(--au)',NZ:'var(--nz)',APAC:'var(--apac)'};
+const regionOrder=['US','CA','UK','RoW','EU','AU','NZ','APAC'];
+const allServices=Object.values(regionMap).flat();
+
+const EVENTS=[
+  {id:'prime',title:'October Prime Day',subtitle:'Amazon Prime Day — October',icon:'⚡',color:'var(--prime)',bg:'var(--prime-bg)',forecast:'10/8/2026',
+   categories:[{name:'FBA',color:'var(--fba)',actions:[
+     {label:'Latest date to submit an FBA prep ticket to 3PL',anchor:'12 Sept',
+      data:{'US Expedited':'29-Aug','US Ground':'','US Mail':'','CA tracked':'29-Aug','CA mail':'','UK Express':'17-Sep: Bundles / 23-Sep: Normal','UK Courier':'','UK Mail':'','RoW':'29-Aug','EU':'22-Sept','AU Express':'12-Sept','AU Standard':'','NZ':'','APAC':'12-Sept'}},
+     {label:'Latest date for FBA orders to arrive into FBA warehouses',anchor:'12 Sept',
+      data:{'US Expedited':'12-Sept','US Ground':'','US Mail':'','CA tracked':'12-Sept','CA mail':'','UK Express':'4-Oct','UK Courier':'','UK Mail':'','RoW':'4-Oct','EU':'4-Oct','AU Express':'29-Sept','AU Standard':'','NZ':'','APAC':'29-Sept'}}
+   ]}]
+  },
+  {id:'bfcm',title:'BFCM',subtitle:'Black Friday / Cyber Monday',icon:'🛍',color:'var(--bfcm)',bg:'var(--bfcm-bg)',forecast:'30/9/2026',
+   categories:[
+     {name:'FBA',color:'var(--fba)',actions:[
+       {label:'Latest date to submit an FBA prep ticket to 3PL',anchor:'26 Sept',
+        data:{'US Expedited':'N/A','US Ground':'26-Sept','US Mail':'N/A','CA tracked':'26-Sept','CA mail':'N/A','UK Express':'1-Oct','UK Courier':'','UK Mail':'','RoW':'N/A','EU':'3-Oct','AU Express':'10-Oct','AU Standard':'','NZ':'10-Oct','APAC':'10-Oct'}},
+       {label:'Latest date for FBA orders to arrive into FBA warehouses',anchor:'17 Oct',
+        data:{'US Expedited':'N/A','US Ground':'17-Oct','US Mail':'N/A','CA tracked':'17-Oct','CA mail':'N/A','UK Express':'17-Oct','UK Courier':'','UK Mail':'','RoW':'17-Oct','EU':'17-Oct','AU Express':'3-Nov','AU Standard':'','NZ':'3-Nov','APAC':'3-Nov'}}
+     ]},
+     {name:'DTC',color:'var(--dtc)',actions:[
+       {label:'Last receiving date for inbound freight at 3PL — pre BFCM',anchor:'24 Nov',
+        data:{'US Expedited':'14-Nov','US Ground':'14-Nov','US Mail':'14-Nov','CA tracked':'14-Nov','CA mail':'14-Nov','UK Express':'18-Nov','UK Courier':'','UK Mail':'','RoW':'18-Nov','EU':'12-Nov','AU Express':'N/A','AU Standard':'','NZ':'N/A','APAC':'N/A'}}
+     ]},
+     {name:'B2B',color:'var(--b2b)',actions:[
+       {label:'Latest date for large and medium B2B partners to place orders — pre-BFCM',anchor:'28 Nov',
+        data:{'US Expedited':'None','US Ground':'None','US Mail':'None','CA tracked':'None','CA mail':'None','UK Express':'31-Oct','UK Courier':'','UK Mail':'','RoW':'N/A','EU':'29-Oct','AU Express':'17-Oct','AU Standard':'','NZ':'17-Oct','APAC':'17-Oct'}},
+       {label:'BFCM close period for large and medium B2B order processing',anchor:'24 Dec',
+        data:{'US Expedited':'None','US Ground':'None','US Mail':'None','CA tracked':'None','CA mail':'None','UK Express':'Nov 19 – Dec 8','UK Courier':'','UK Mail':'','RoW':'Nov 19 – Dec 8','EU':'Nov 19 – Dec 8','AU Express':'Nov 8 – Dec 8','AU Standard':'','NZ':'Nov 8 – Dec 8','APAC':'Nov 8 – Dec 8'}}
+     ]}
+   ]
+  },
+  {id:'xmas',title:'Christmas',subtitle:'Christmas & Holiday Season',icon:'🎄',color:'var(--xmas)',bg:'var(--xmas-bg)',forecast:'24 Dec',
+   procData:{'US Expedited':'2','US Ground':'3','US Mail':'3','CA tracked':'3','CA mail':'3','UK Express':'3','UK Courier':'3','UK Mail':'3','RoW':'3','EU':'3','AU Express':'1','AU Standard':'1','NZ':'6','APAC':'6'},
+   categories:[
+     {name:'D2C Courier Services',color:'var(--courier)',actions:[
+       {label:'Suspension of Expedited/Express services',anchor:'Sale Period',
+        data:{'US Expedited':'20th Dec – 5th Jan','US Ground':'N/A','US Mail':'N/A','CA tracked':'N/A','CA mail':'N/A','UK Express':'20th Dec – 5th Jan','UK Courier':'N/A','UK Mail':'N/A','RoW':'N/A','EU':'N/A','AU Express':'N/A','AU Standard':'N/A','NZ':'N/A','APAC':'N/A'}}
+     ]},
+     {name:'Last Shipping Date for Christmas — D2C',color:'var(--xmas)',actions:[
+       {label:'Latest date 3PLs can ship an order for delivery by Christmas Eve',anchor:'24 Dec',
+        data:{'US Expedited':'20-Dec','US Ground':'16-Dec','US Mail':'16-Dec','CA tracked':'16-Dec','CA mail':'16-Dec','UK Express':'22-Dec-25','UK Courier':'19-Dec-25','UK Mail':'17-Dec-25','RoW':'19-Dec-25','EU':'15-Dec-25','AU Express':'19-Dec-25','AU Standard':'16-Dec-25','NZ':'16-Dec-25','APAC':'12-Dec-25'}}
+     ]},
+     {name:'Last Order Date for Christmas — D2C',color:'var(--xmas)',actions:[
+       {label:'Latest order date for customers to place an order by Christmas Eve',anchor:'24 Dec',
+        data:{'US Expedited':'18-Dec','US Ground':'13-Dec','US Mail':'13-Dec','CA tracked':'13-Dec','CA mail':'13-Dec','UK Express':'19-Dec-25','UK Courier':'16-Dec-25','UK Mail':'14-Dec-25','RoW':'16-Dec-25','EU':'12-Dec-25','AU Express':'18-Dec-25','AU Standard':'15-Dec-25','NZ':'10-Dec-25','APAC':'6-Dec-25'},
+        times:{'US Expedited':'12:00 EST / 17:00 GMT','US Ground':'12:00 EST / 17:00 GMT','US Mail':'12:00 EST / 17:00 GMT','CA tracked':'12:00 PST / 20:00 GMT','CA mail':'12:00 PST / 20:00 GMT','UK Express':'12:00 GMT','UK Courier':'12:00 GMT','UK Mail':'12:00 GMT','RoW':'12:00 GMT','EU':'12:00 CET / 11:00 GMT','AU Express':'12:00 AEST / 01:00 GMT','AU Standard':'12:00 AEST / 01:00 GMT','NZ':'12:00 AEST / 01:00 GMT','APAC':'12:00 AEST / 01:00 GMT'}}
+     ]}
+   ]
+  }
+];
+
+let activeRegion='all';
+
+function render(){
+  const main=document.getElementById('main');
+  const codes=activeRegion==='all'?allServices:(regionMap[activeRegion]||[]);
+  const openEvents=new Set([...document.querySelectorAll('.event-block.open')].map(b=>b.dataset.id));
+  const openCats=new Set([...document.querySelectorAll('.cat-block.open')].map(b=>b.dataset.cat));
+  const openActions=new Set([...document.querySelectorAll('.action-row.open')].map(b=>b.dataset.action));
+  const firstLoad=openEvents.size===0;
+  main.innerHTML='';
+
+  EVENTS.forEach(ev=>{
+    let catsHtml='';
+    ev.categories.forEach(cat=>{
+      const visible=cat.actions.filter(a=>codes.some(c=>a.data[c]!==undefined));
+      if(!visible.length)return;
+      let actHtml='';
+      visible.forEach(action=>{
+        const key=ev.id+'|'+action.label;
+        actHtml+=`<div class="action-row ${openActions.has(key)?'open':''}" data-action="${key}" onclick="toggleAction(this)">
+          <div class="action-row-top">
+            <div class="action-label">${action.label}</div>
+            <div class="action-right"><span class="action-anchor">${action.anchor}</span><span class="action-expand">▼</span></div>
+          </div>
+          <div class="action-detail">${buildDetail(action,codes)}</div>
+        </div>`;
+      });
+      catsHtml+=`<div class="cat-block ${(firstLoad||openCats.has(cat.name))?'open':''}" data-cat="${cat.name}">
+        <div class="cat-header" onclick="toggleCat(this)">
+          <span class="cat-dot" style="background:${cat.color}"></span>
+          <span class="cat-name">${cat.name}</span>
+          <span class="cat-count">${visible.length} ${visible.length===1?'action':'actions'}</span>
+          <span class="cat-chevron">▼</span>
+        </div>
+        <div class="cat-body">${actHtml}</div>
+      </div>`;
+    });
+    if(!catsHtml)return;
+
+    const proc=ev.procData?buildProc(ev.procData,codes):'';
+    const block=document.createElement('div');
+    block.className=`event-block ${(firstLoad||openEvents.has(ev.id))?'open':''}`;
+    block.dataset.id=ev.id;
+    block.innerHTML=`
+      <div class="event-header" onclick="toggleEvent('${ev.id}')">
+        <div class="event-color-bar" style="background:${ev.color}"></div>
+        <div class="event-icon" style="background:${ev.bg}">${ev.icon}</div>
+        <div class="event-title-group">
+          <div class="event-title">${ev.title}</div>
+          <div class="event-subtitle">${ev.subtitle}</div>
+        </div>
+        <span class="event-chevron">▼</span>
+      </div>
+      ${proc}
+      <div class="event-body">${catsHtml}</div>`;
+    main.appendChild(block);
+  });
+}
+
+function buildDetail(action,codes){
+  let html='';
+  regionOrder.forEach(region=>{
+    const svcs=(regionMap[region]||[]).filter(c=>codes.includes(c));
+    if(!svcs.length)return;
+    const hasData=svcs.some(c=>action.data[c]!==undefined&&action.data[c]!=='');
+    if(!hasData)return;
+    const chips=svcs.map(c=>{
+      const val=action.data[c]??'';
+      const time=action.times?.[c]??'';
+      const isNA=!val||val==='N/A'||val==='None';
+      const lbl=c.replace(region+' ','').replace(region,'')||c;
+      return `<div class="svc-chip">
+        <div class="ch-svc">${lbl}</div>
+        <div class="ch-date ${isNA?'na':''}">${val||'—'}</div>
+        ${time?`<div class="ch-time">${time}</div>`:''}
+      </div>`;
+    }).join('');
+    html+=`<div class="region-section">
+      <div class="region-section-header"><span class="rs-dot" style="background:${regionColor[region]}"></span><span class="rs-name">${region}</span><span class="rs-line"></span></div>
+      <div class="svc-chips">${chips}</div>
+    </div>`;
+  });
+  return html;
+}
+
+function buildProc(procData,codes){
+  let chips='';
+  regionOrder.forEach(region=>{
+    (regionMap[region]||[]).filter(c=>codes.includes(c)&&procData[c]).forEach(c=>{
+      const days=procData[c];
+      const lbl=c.replace(region+' ','').replace(region,'')||c;
+      chips+=`<div class="proc-chip"><div class="pc-svc">${region} · ${lbl}</div><div class="pc-val"><span class="pc-num">${days}</span><span class="pc-unit">${days==='1'?'day':'days'}</span></div></div>`;
+    });
+  });
+  if(!chips)return'';
+  return`<div class="proc-band">
+    <div class="proc-band-header"><span class="proc-band-label">⏱ Estimated 3PL Processing Time at time of last shipping date</span><span class="proc-band-line"></span></div>
+    <div class="proc-chips">${chips}</div>
+  </div>`;
+}
+
+function toggleEvent(id){document.querySelector(`.event-block[data-id="${id}"]`)?.classList.toggle('open');}
+function toggleCat(h){h.closest('.cat-block')?.classList.toggle('open');}
+function toggleAction(r){r.classList.toggle('open');}
+function setRegion(r,el){
+  activeRegion=r;
+  document.querySelectorAll('.rf-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+render();
+</script>
+</body>
+</html>
